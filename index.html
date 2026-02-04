@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanjana's Portfolio 🩷</title>
+    <link rel="stylesheet" href="portfolio-styles.css">
+</head>
+<body>
+    <!-- Journal Cover -->
+    <div class="journal-cover" id="cover">
+        <div class="cover-texture"></div>
+        <div class="cover-content">
+            <div class="notebook-label">
+                <h1 class="title">Sanjana's Portfolio</h1>
+                <p class="subtitle">My Work Samples</p>
+            </div>
+            <div class="open-button" onclick="openJournal()">
+                <span class="open-text">open projects</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Journal Content (hidden initially) -->
+    <div class="journal-wrapper" id="journal" style="display: none;">
+        <!-- Navigation Tabs -->
+        <nav class="bookmark-tabs">
+            <button class="bookmark home-bookmark" data-page="home" onclick="showPage('home')">
+                <span class="tab-label">Home</span>
+            </button>
+            <button class="bookmark" data-page="about" onclick="showPage('about')">
+                <span class="tab-label">About Me</span>
+            </button>
+            <button class="bookmark" data-page="social-media" onclick="showPage('social-media')">
+                <span class="tab-label">Social Media Designs</span>
+            </button>
+            <button class="bookmark" data-page="web-designs" onclick="showPage('web-designs')">
+                <span class="tab-label">Web Designs</span>
+            </button>
+            <!-- Archived sections - hidden for now but can be revived later -->
+            <!-- <button class="bookmark archived" data-page="writing" onclick="showPage('writing')">
+                <span class="tab-label">Writing Samples</span>
+            </button>
+            <button class="bookmark archived" data-page="videos" onclick="showPage('videos')">
+                <span class="tab-label">Short-Form Videos</span>
+            </button> -->
+        </nav>
+
+        <!-- Journal Pages -->
+        <div class="journal-pages">
+            <!-- Home Page -->
+            <div class="page-single active" id="page-home">
+                <div class="page single-page">
+                    <div class="page-content">
+                        <h2 class="page-title">Welcome to My Portfolio</h2>
+                        <div class="folder-grid">
+                            <div class="folder-item folder-pink" onclick="showPage('social-media')">
+                                <div class="folder-icon">📱</div>
+                                <h3>Social Media Designs</h3>
+                                <p>Explore my creative designs for social media platforms</p>
+                            </div>
+                            <div class="folder-item folder-blue" onclick="showPage('web-designs')">
+                                <div class="folder-icon">💻</div>
+                                <h3>Web Designs</h3>
+                                <p>Interactive web projects and digital narratives</p>
+                            </div>
+                            <!-- Archived home folders - can be restored later
+                            <div class="folder-item folder-green" onclick="showPage('writing')">
+                                <div class="folder-icon">✍️</div>
+                                <h3>Writing Samples</h3>
+                                <p>Creative and journalistic writing pieces</p>
+                            </div>
+                            <div class="folder-item folder-orange" onclick="showPage('videos')">
+                                <div class="folder-icon">🎬</div>
+                                <h3>Short-Form Videos</h3>
+                                <p>Creative video content and visual storytelling</p>
+                            </div>
+                            -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- About Me Page -->
+            <div class="page-single" id="page-about" style="display: none;">
+                <div class="page single-page">
+                    <div class="page-content">
+                        <div class="about-me-layout">
+                            <div class="about-me-left">
+                                <h2 class="page-title">About Me</h2>
+                                <div class="note-to-self">
+                                    <p>Hi! I'm Sanjana, but you can call me Sanju. I'm currently a Communication Studies student at San José State University, double minoring in Journalism and Digital Media Art. I strive to combine all of my academic knowledge to promote the ethical use of technology in storytelling. This portfolio is a collection of some of my favorite projects.</p>
+                                </div>
+                            </div>
+                            <div class="about-me-right">
+                                <div class="polaroid">
+                                    <div class="photo-placeholder">
+                                        <img src="6DC95459-A86B-434E-8312-0339D9ECF7BF_1_105_c.jpeg" alt="Sanjana Ganesh" class="profile-photo">
+                                    </div>
+                                    <p class="photo-caption">Sanjana Ganesh</p>
+                                </div>
+                            </div>
+                        </div>
+                        <h3 class="doodle-title">Things I Love</h3>
+                        <div class="doodles">
+                            <div class="doodle-item">✂️ Crafting</div>
+                            <div class="doodle-item">📖 Journaling</div>
+                            <div class="doodle-item">📱 Content creation</div>
+                            <div class="doodle-item">📚 Reading</div>
+                            <div class="doodle-item">✍️ Creative writing</div>
+                        </div>
+                        <div class="socials">
+                            <h3 class="doodle-title">Let's Connect!</h3>
+                            <div class="social-links">
+                                <a href="https://instagram.com/sanju.s.notebook" target="_blank" class="social-link">
+                                    📸 Instagram: @sanju.s.notebook
+                                </a>
+                                <a href="https://tiktok.com/@sanju.s.notebook" target="_blank" class="social-link">
+                                    🎵 TikTok: @sanju.s.notebook
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Social Media Designs Page -->
+            <div class="page-single" id="page-social-media" style="display: none;">
+                <div class="page single-page">
+                    <div class="page-content">
+                        <h2 class="page-title">Social Media Designs</h2>
+                        <div class="project-showcase">
+                            <h3 class="subsection-title">Flyers</h3>
+                            
+                            <div class="flyers-grid">
+                                <!-- BC2M Flyer -->
+                                <div class="taped-image">
+                                    <div class="tape tape-top-left"></div>
+                                    <div class="tape tape-top-right"></div>
+                                    <img src="BC2M flyer.png" alt="BC2M Flyer" class="flyer-image">
+                                </div>
+                                
+                                <!-- Redefine Z Flyer -->
+                                <div class="taped-image">
+                                    <div class="tape tape-bottom"></div>
+                                    <img src="Redefine Z flyer.png" alt="Redefine Z Flyer" class="flyer-image">
+                                </div>
+                                
+                                <!-- MATRODA Flyer -->
+                                <div class="taped-image">
+                                    <div class="tape tape-diagonal"></div>
+                                    <img src="MATRODA.png" alt="MATRODA Flyer" class="flyer-image">
+                                </div>
+                            </div>
+                            
+                            <h3 class="subsection-title" style="margin-top: 50px;">Carousels</h3>
+                            
+                            <div class="carousels-grid">
+                                <!-- Disability Awareness Month Carousel -->
+                                <div class="carousel-container">
+                                <div class="carousel-wrapper">
+                                    <div class="carousel-track" id="disability-carousel">
+                                        <!-- Intro Slide -->
+                                        <div class="carousel-slide active">
+                                            <div class="taped-image">
+                                                <div class="tape tape-top-left"></div>
+                                                <div class="tape tape-top-right"></div>
+                                                <img src="Disability Awareness Month/Disabilities Awareness Month Intro Slide.png" alt="Disability Awareness Month Intro" class="carousel-image">
+                                            </div>
+                                        </div>
+                                        <!-- Slide 1 -->
+                                        <div class="carousel-slide">
+                                            <div class="taped-image">
+                                                <div class="tape tape-top"></div>
+                                                <img src="Disability Awareness Month/Disability Awareness Month Slide 1.png" alt="Disability Awareness Month Slide 1" class="carousel-image">
+                                            </div>
+                                        </div>
+                                        <!-- Slide 2 -->
+                                        <div class="carousel-slide">
+                                            <div class="taped-image">
+                                                <div class="tape tape-top"></div>
+                                                <img src="Disability Awareness Month/Disability Awareness Month Slide 2.png" alt="Disability Awareness Month Slide 2" class="carousel-image">
+                                            </div>
+                                        </div>
+                                        <!-- Slide 3 -->
+                                        <div class="carousel-slide">
+                                            <div class="taped-image">
+                                                <div class="tape tape-top"></div>
+                                                <img src="Disability Awareness Month/Disability Awareness Month Slide 3.png" alt="Disability Awareness Month Slide 3" class="carousel-image">
+                                            </div>
+                                        </div>
+                                        <!-- Slide 4 -->
+                                        <div class="carousel-slide">
+                                            <div class="taped-image">
+                                                <div class="tape tape-top"></div>
+                                                <img src="Disability Awareness Month/Disability Awareness Month Slide 4.png" alt="Disability Awareness Month Slide 4" class="carousel-image">
+                                            </div>
+                                        </div>
+                                        <!-- Slide 5 -->
+                                        <div class="carousel-slide">
+                                            <div class="taped-image">
+                                                <div class="tape tape-top"></div>
+                                                <img src="Disability Awareness Month/Disability Awareness Month Slide 5.png" alt="Disability Awareness Month Slide 5" class="carousel-image">
+                                            </div>
+                                        </div>
+                                        <!-- Slide 6 -->
+                                        <div class="carousel-slide">
+                                            <div class="taped-image">
+                                                <div class="tape tape-top"></div>
+                                                <img src="Disability Awareness Month/Disability Awareness Month Slide 6.png" alt="Disability Awareness Month Slide 6" class="carousel-image">
+                                            </div>
+                                        </div>
+                                        <!-- Slide 7 -->
+                                        <div class="carousel-slide">
+                                            <div class="taped-image">
+                                                <div class="tape tape-top"></div>
+                                                <img src="Disability Awareness Month/Disability Awareness Month Slide 7.png" alt="Disability Awareness Month Slide 7" class="carousel-image">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- Navigation Buttons -->
+                                    <button class="carousel-btn carousel-prev" onclick="moveCarousel('disability-carousel', -1)">‹</button>
+                                    <button class="carousel-btn carousel-next" onclick="moveCarousel('disability-carousel', 1)">›</button>
+                                    <!-- Dots Indicator -->
+                                    <div class="carousel-dots">
+                                        <span class="dot active" onclick="goToSlide('disability-carousel', 0)"></span>
+                                        <span class="dot" onclick="goToSlide('disability-carousel', 1)"></span>
+                                        <span class="dot" onclick="goToSlide('disability-carousel', 2)"></span>
+                                        <span class="dot" onclick="goToSlide('disability-carousel', 3)"></span>
+                                        <span class="dot" onclick="goToSlide('disability-carousel', 4)"></span>
+                                        <span class="dot" onclick="goToSlide('disability-carousel', 5)"></span>
+                                        <span class="dot" onclick="goToSlide('disability-carousel', 6)"></span>
+                                        <span class="dot" onclick="goToSlide('disability-carousel', 7)"></span>
+                                    </div>
+                                </div>
+                                </div>
+                                
+                                <!-- Aromantic Spectrum Carousel -->
+                                <div class="carousel-container">
+                                    <div class="carousel-wrapper">
+                                        <div class="carousel-track" id="aromantic-carousel">
+                                            <!-- Intro Slide -->
+                                            <div class="carousel-slide active">
+                                                <div class="taped-image">
+                                                    <div class="tape tape-top-left"></div>
+                                                    <div class="tape tape-top-right"></div>
+                                                    <img src="Aromantic Spectrum/Aromantic Spectrum Week intro slide.png" alt="Aromantic Spectrum Week Intro" class="carousel-image">
+                                                </div>
+                                            </div>
+                                            <!-- Slide 1 -->
+                                            <div class="carousel-slide">
+                                                <div class="taped-image">
+                                                    <div class="tape tape-top"></div>
+                                                    <img src="Aromantic Spectrum/Aromantic Week slide 1.png" alt="Aromantic Week Slide 1" class="carousel-image">
+                                                </div>
+                                            </div>
+                                            <!-- Slide 2 -->
+                                            <div class="carousel-slide">
+                                                <div class="taped-image">
+                                                    <div class="tape tape-top"></div>
+                                                    <img src="Aromantic Spectrum/Aromantic Week slide 2.png" alt="Aromantic Week Slide 2" class="carousel-image">
+                                                </div>
+                                            </div>
+                                            <!-- Slide 3 -->
+                                            <div class="carousel-slide">
+                                                <div class="taped-image">
+                                                    <div class="tape tape-top"></div>
+                                                    <img src="Aromantic Spectrum/Aromantic Week slide 3.png" alt="Aromantic Week Slide 3" class="carousel-image">
+                                                </div>
+                                            </div>
+                                            <!-- Slide 4 -->
+                                            <div class="carousel-slide">
+                                                <div class="taped-image">
+                                                    <div class="tape tape-top"></div>
+                                                    <img src="Aromantic Spectrum/Aromantic Week slide 4.png" alt="Aromantic Week Slide 4" class="carousel-image">
+                                                </div>
+                                            </div>
+                                            <!-- Slide 5 -->
+                                            <div class="carousel-slide">
+                                                <div class="taped-image">
+                                                    <div class="tape tape-top"></div>
+                                                    <img src="Aromantic Spectrum/Aromantic Week slide 5.png" alt="Aromantic Week Slide 5" class="carousel-image">
+                                                </div>
+                                            </div>
+                                            <!-- Slide 6 -->
+                                            <div class="carousel-slide">
+                                                <div class="taped-image">
+                                                    <div class="tape tape-top"></div>
+                                                    <img src="Aromantic Spectrum/Aromantic Week slide 6.png" alt="Aromantic Week Slide 6" class="carousel-image">
+                                                </div>
+                                            </div>
+                                            <!-- Slide 7 -->
+                                            <div class="carousel-slide">
+                                                <div class="taped-image">
+                                                    <div class="tape tape-top"></div>
+                                                    <img src="Aromantic Spectrum/Aromantic Week slide 7.png" alt="Aromantic Week Slide 7" class="carousel-image">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- Navigation Buttons -->
+                                        <button class="carousel-btn carousel-prev" onclick="moveCarousel('aromantic-carousel', -1)">‹</button>
+                                        <button class="carousel-btn carousel-next" onclick="moveCarousel('aromantic-carousel', 1)">›</button>
+                                        <!-- Dots Indicator -->
+                                        <div class="carousel-dots">
+                                            <span class="dot active" onclick="goToSlide('aromantic-carousel', 0)"></span>
+                                            <span class="dot" onclick="goToSlide('aromantic-carousel', 1)"></span>
+                                            <span class="dot" onclick="goToSlide('aromantic-carousel', 2)"></span>
+                                            <span class="dot" onclick="goToSlide('aromantic-carousel', 3)"></span>
+                                            <span class="dot" onclick="goToSlide('aromantic-carousel', 4)"></span>
+                                            <span class="dot" onclick="goToSlide('aromantic-carousel', 5)"></span>
+                                            <span class="dot" onclick="goToSlide('aromantic-carousel', 6)"></span>
+                                            <span class="dot" onclick="goToSlide('aromantic-carousel', 7)"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Web Designs Page -->
+            <div class="page-single" id="page-web-designs" style="display: none;">
+                <div class="page single-page">
+                    <div class="page-content">
+                        <h2 class="page-title">Web Designs</h2>
+                        <div class="project-showcase">
+                            <!-- Boba Book Project -->
+                            <div class="taped-image" style="margin-bottom: 30px;">
+                                <div class="tape tape-top-left"></div>
+                                <div class="tape tape-top-right"></div>
+                                <img src="boba-book.jpg" alt="Boba Book - Boba Tracker Dashboard" class="project-image" style="width: 100%; max-width: 520px; height: auto; display: block;">
+                                <div class="caption-box" style="margin-top: 15px;">
+                                    <p><strong>Boba Book</strong></p>
+                                    <p>As an avid boba consumer, I created a web app to track boba consumption statistics, including weekly purchases and spending. Users can easily log entries by clicking the "Add Boba" button and filling out short prompts.</p>
+                                    <p class="tech-used">Built with: JavaScript, Firebase | <a href="https://boba-book.web.app" target="_blank" style="color: #c2185b; text-decoration: underline;">View Live Project →</a></p>
+                                </div>
+                            </div>
+                            
+                            <!-- Memory Map Project -->
+                            <div class="taped-image">
+                                <div class="tape tape-bottom"></div>
+                                <img src="memory-map.jpg" alt="Memory Map - World Map Interface" class="project-image" style="width: 100%; max-width: 520px; height: auto; display: block;">
+                                <div class="caption-box" style="margin-top: 15px;">
+                                    <p><strong>Memory Map</strong></p>
+                                    <p>This global server allows users to upload images they've taken from different countries and explore photos shared by others around the world by interacting with a map interface.</p>
+                                    <p class="tech-used">Built with: HTML, JavaScript, Render | <a href="https://webnarrative.onrender.com" target="_blank" style="color: #c2185b; text-decoration: underline;">View Live Project →</a></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Writing Samples Page -->
+            <div class="page-single" id="page-writing" style="display: none;">
+                <div class="page single-page">
+                    <div class="page-content">
+                        <h2 class="page-title">Writing Samples</h2>
+                        <div class="project-showcase">
+                            <!-- Article 1: Life Gets Better When You Realize These 5 Things -->
+                            <article class="article-preview">
+                                <a href="https://www.hercampus.com/school/sjsu/life-gets-better-when-you-realize-these-5-things/" target="_blank" class="article-link">
+                                    <div class="article-image-container">
+                                        <img src="https://cdn.hercampus.com/SH6M70M3/as/q5abp2-cdsv9c-4o4ufx/mindwanderingjpg_by_httpswwwpexelscomjuresiricutm_contentattributionCopyTextutm_mediumreferralutm_sourcepexels?width=800&height=400&fit=crop&auto=webp" alt="Life Gets Better" class="article-image">
+                                    </div>
+                                    <div class="article-content">
+                                        <h3 class="article-title">Life Gets Better When You Realize These 5 Things</h3>
+                                        <p class="article-snippet">Life isn't always fair, and that's a hard pill to swallow. You didn't pass that chemistry midterm. Your best friend of ten years just moved across the world. You're getting older, and everything around you seems to be changing. But that's part of life. Your mindset plays a huge role in how you handle these changes. Here are five hard-to-swallow pills that everyone should consider, especially when life feels unfair.</p>
+                                        <span class="article-read-more">Read on Her Campus →</span>
+                                    </div>
+                                </a>
+                            </article>
+
+                            <!-- Article 2: Diary of a Second Year College Student -->
+                            <article class="article-preview">
+                                <a href="https://www.hercampus.com/school/sjsu/diary-of-a-second-year-college-student/" target="_blank" class="article-link">
+                                    <div class="article-image-container">
+                                        <img src="https://cdn.hercampus.com/SH6M70M3/as/9tnvrgp8ck7gg97bjvvg8pnc/writing_in_journal_by_Pixabay?width=800&height=400&fit=crop&auto=webp" alt="College Student Diary" class="article-image">
+                                    </div>
+                                    <div class="article-content">
+                                        <h3 class="article-title">Diary of a Second Year College Student</h3>
+                                        <p class="article-snippet">A personal reflection on the experiences, challenges, and growth that come with being a second-year college student. This piece explores the journey of navigating academics, friendships, and self-discovery during this pivotal year of college life.</p>
+                                        <span class="article-read-more">Read on Her Campus →</span>
+                                    </div>
+                                </a>
+                            </article>
+
+                            <!-- Article 3: Struggles of Being a Non-STEM Major -->
+                            <article class="article-preview">
+                                <a href="https://www.hercampus.com/school/sjsu/struggles-of-being-a-non-stem-major/" target="_blank" class="article-link">
+                                    <div class="article-image-container">
+                                        <img src="https://cdn.hercampus.com/SH6M70M3/as/38b6rck3rbttrprj9mc8nx/pexels-shvets-production-7516381?width=800&height=400&fit=crop&auto=webp" alt="Non-STEM Major" class="article-image">
+                                    </div>
+                                    <div class="article-content">
+                                        <h3 class="article-title">Struggles of Being a Non-STEM Major</h3>
+                                        <p class="article-snippet">An honest exploration of the unique challenges faced by students pursuing non-STEM fields. This article delves into the misconceptions, pressures, and realities of choosing a path outside of science, technology, engineering, and mathematics, while highlighting the value and importance of diverse academic pursuits.</p>
+                                        <span class="article-read-more">Read on Her Campus →</span>
+                                    </div>
+                                </a>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Short-Form Videos Page -->
+            <div class="page-single" id="page-videos" style="display: none;">
+                <div class="page single-page">
+                    <div class="page-content">
+                        <h2 class="page-title">Short-Form Videos</h2>
+                        <div class="project-showcase">
+                            <h3 class="subsection-title">Reels</h3>
+                            
+                            <div class="reels-grid">
+                                <!-- Embracing femininity reel -->
+                                <div class="reel-item">
+                                    <div class="video-wrapper">
+                                        <video controls class="project-video">
+                                            <source src="Embracing femininity reel.MP4" type="video/mp4">
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    </div>
+                                </div>
+                                
+                                <!-- Final project reel -->
+                                <div class="reel-item">
+                                    <div class="video-wrapper">
+                                        <video controls class="project-video">
+                                            <source src="Final project reel.MP4" type="video/mp4">
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    </div>
+                                </div>
+                                
+                                <!-- Finals studying reel -->
+                                <div class="reel-item">
+                                    <div class="video-wrapper">
+                                        <video controls class="project-video">
+                                            <source src="Finals studying reel.MP4" type="video/mp4">
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    </div>
+                                </div>
+                                
+                                <!-- Going outside reel -->
+                                <div class="reel-item">
+                                    <div class="video-wrapper">
+                                        <video controls class="project-video">
+                                            <source src="Going outside reel.MP4" type="video/mp4">
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    </div>
+                                </div>
+                                
+                                <!-- Memory documenter friend reel -->
+                                <div class="reel-item">
+                                    <div class="video-wrapper">
+                                        <video controls class="project-video">
+                                            <source src="Memory documenter friend reel.MP4" type="video/mp4">
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    </div>
+                                </div>
+                                
+                                <!-- NYC trip recap reel -->
+                                <div class="reel-item">
+                                    <div class="video-wrapper">
+                                        <video controls class="project-video">
+                                            <source src="NYC trip recap reel.MP4" type="video/mp4">
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="caption-box" style="margin-top: 20px; margin-bottom: 30px;">
+                                <p>I create relatable Instagram reels centered around student and early adult life. My content leverages trending audios, hashtags, and timely topics, and these are some of my highest-performing posts on the platform.</p>
+                            </div>
+                            
+                            <h3 class="subsection-title" style="margin-top: 50px;">Broadcast Packages</h3>
+                            
+                            <div class="videos-grid">
+                                <!-- Non-STEM Students News Package -->
+                                <div class="taped-image">
+                                    <div class="tape tape-top-left"></div>
+                                    <div class="tape tape-top-right"></div>
+                                    <div class="video-wrapper">
+                                        <video controls class="project-video" poster="non-stem-thumbnail.jpg">
+                                            <source src="Non-STEM Students News Package.MOV" type="video/quicktime">
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    </div>
+                                    <div class="caption-box" style="margin-top: 15px;">
+                                        <p><strong>Non-STEM Students News Package</strong></p>
+                                    </div>
+                                </div>
+                                
+                                <!-- Study Abroad News Package -->
+                                <div class="taped-image">
+                                    <div class="tape tape-bottom"></div>
+                                    <div class="video-wrapper">
+                                        <video controls class="project-video" poster="study-abroad-thumbnail.jpg">
+                                            <source src="Study Abroad News Package.MOV" type="video/quicktime">
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    </div>
+                                    <div class="caption-box" style="margin-top: 15px;">
+                                        <p><strong>Study Abroad News Package</strong></p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="caption-box" style="margin-top: 20px;">
+                                <p>I filmed and edited these videos using Adobe Premiere as part of my broadcast journalism course, focusing on topics I'm passionate about. I conducted interviews with students and faculty across my college campus and captured B-roll by attending various campus events.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="portfolio-script.js"></script>
+</body>
+</html>
+
+

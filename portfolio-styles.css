@@ -1,0 +1,1522 @@
+/* ========================================
+   SANJU'S NOTEBOOK - PORTFOLIO STYLES
+   A Digital Journal Experience 🩷
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* ========================================
+   JOURNAL COVER
+======================================== */
+
+.journal-cover {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 50%, #f48fb1 100%);
+    animation: fadeIn 1s ease-in;
+}
+
+.cover-texture {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.03) 2px, rgba(255,255,255,0.03) 4px),
+        repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(255,255,255,0.03) 2px, rgba(255,255,255,0.03) 4px);
+    pointer-events: none;
+}
+
+.cover-content {
+    text-align: center;
+    z-index: 1;
+    animation: slideUp 1.2s ease-out;
+}
+
+.notebook-label {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 60px 80px;
+    border-radius: 20px;
+    box-shadow: 
+        0 10px 40px rgba(146, 82, 133, 0.2),
+        inset 0 1px 3px rgba(255,255,255,0.8);
+    border: 3px solid #f48fb1;
+    position: relative;
+    transform: rotate(-1deg);
+}
+
+.title {
+    font-size: 4em;
+    color: #925285;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 0px rgba(244, 143, 177, 0.3);
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    font-size: 1.3em;
+    color: #c2185b;
+    font-style: italic;
+    opacity: 0.8;
+}
+
+
+.open-button {
+    margin-top: 40px;
+    padding: 20px 40px;
+    background: linear-gradient(135deg, #f48fb1, #f06292);
+    color: white;
+    border-radius: 50px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.2em;
+    box-shadow: 0 5px 20px rgba(244, 143, 177, 0.4);
+    transition: all 0.3s ease;
+    border: 2px solid white;
+}
+
+.open-button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 30px rgba(244, 143, 177, 0.6);
+}
+
+
+/* ========================================
+   JOURNAL WRAPPER
+======================================== */
+
+.journal-wrapper {
+    width: 100vw;
+    min-height: 100vh;
+    padding: 40px 20px;
+    position: relative;
+    animation: pageOpen 1s ease-out;
+}
+
+/* ========================================
+   BOOKMARK NAVIGATION
+======================================== */
+
+.bookmark-tabs {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    justify-content: flex-start;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.bookmark {
+    background: linear-gradient(to right, #f48fb1, #f8bbd0);
+    border: none;
+    padding: 15px 8px;
+    width: 30px;
+    flex: 1;
+    min-height: 80px;
+    border-radius: 0 8px 8px 0;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s ease;
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+    overflow: hidden;
+    margin-bottom: 4px;
+}
+
+.bookmark:hover,
+.bookmark.active {
+    width: 150px;
+    box-shadow: 4px 4px 15px rgba(244, 143, 177, 0.4);
+}
+
+.tab-label {
+    position: absolute;
+    left: 35px;
+    top: 50%;
+    transform: translateY(-50%);
+    white-space: nowrap;
+    color: white;
+    font-weight: bold;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    font-size: 0.9em;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+.bookmark:hover .tab-label,
+.bookmark.active .tab-label {
+    opacity: 1;
+}
+
+/* ========================================
+   JOURNAL PAGES
+======================================== */
+
+.journal-pages {
+    max-width: 100%;
+    margin: 0 auto;
+    margin-left: 200px;
+    perspective: 1500px;
+    padding: 20px 10px;
+    display: flex;
+    justify-content: center;
+}
+
+.page-spread {
+    display: none;
+    min-height: 80vh;
+    animation: spreadOpen 0.8s ease-out;
+}
+
+.page-spread.active {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* Single page layout */
+.page-single {
+    display: none;
+    min-height: 80vh;
+    animation: spreadOpen 0.8s ease-out;
+}
+
+.page-single.active {
+    display: block;
+}
+
+.single-page {
+    max-width: 92vw;
+    width: 100%;
+    margin: 0 auto;
+    background: #fffef8;
+    padding: 40px 30px;
+    box-shadow: 
+        0 5px 30px rgba(0,0,0,0.1),
+        inset 0 0 50px rgba(252, 228, 236, 0.2);
+    border-radius: 5px;
+    position: relative;
+    background-image: 
+        repeating-linear-gradient(0deg, transparent, transparent 31px, rgba(146, 82, 133, 0.05) 31px, rgba(146, 82, 133, 0.05) 32px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    min-height: calc(100vh - 80px);
+    height: auto;
+}
+
+/* Home page specific styling - reduce height and ensure full width */
+#page-home .single-page {
+    min-height: auto;
+    height: fit-content;
+    padding-bottom: 40px;
+}
+
+.single-page::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(252, 228, 236, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(248, 187, 208, 0.2) 0%, transparent 50%);
+    pointer-events: none;
+    border-radius: 5px;
+}
+
+.page {
+    flex: 1;
+    min-width: 300px;
+    background: #fffef8;
+    padding: 40px 30px;
+    box-shadow: 
+        0 5px 30px rgba(0,0,0,0.1),
+        inset 0 0 50px rgba(252, 228, 236, 0.2);
+    border-radius: 5px;
+    position: relative;
+    background-image: 
+        repeating-linear-gradient(0deg, transparent, transparent 31px, rgba(146, 82, 133, 0.05) 31px, rgba(146, 82, 133, 0.05) 32px);
+    overflow-x: hidden;
+}
+
+.left-page {
+    border-right: 2px solid #f8bbd0;
+}
+
+.right-page {
+    border-left: 2px solid #f8bbd0;
+}
+
+.page::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(252, 228, 236, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(248, 187, 208, 0.2) 0%, transparent 50%);
+    pointer-events: none;
+    border-radius: 5px;
+}
+
+.page-content {
+    position: relative;
+    z-index: 1;
+}
+
+.page-title {
+    font-size: 2.5em;
+    color: #925285;
+    margin-bottom: 30px;
+    margin-top: 0;
+    text-align: left;
+    border-bottom: 3px solid #f48fb1;
+    padding-bottom: 15px;
+    display: inline-block;
+}
+
+/* ========================================
+   STICKY NOTES
+======================================== */
+
+.sticky-note {
+    background: #fff9c4;
+    padding: 20px;
+    margin: 20px 0;
+    box-shadow: 3px 3px 10px rgba(0,0,0,0.1);
+    transform: rotate(-1deg);
+    position: relative;
+}
+
+.sticky-note::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 15px;
+    background: rgba(255, 193, 7, 0.3);
+    border-radius: 0 0 10px 10px;
+}
+
+.sticky-note h3 {
+    color: #f57c00;
+    font-size: 1.1em;
+    margin-bottom: 10px;
+}
+
+.sticky-note p {
+    color: #5d4037;
+    line-height: 1.6;
+    font-size: 0.95em;
+}
+
+.sticky-note.pink {
+    background: #fce4ec;
+    transform: rotate(1deg);
+}
+
+.sticky-note.pink::before {
+    background: rgba(244, 143, 177, 0.3);
+}
+
+.sticky-note.pink h3 {
+    color: #c2185b;
+}
+
+.sticky-note.blue {
+    background: #e3f2fd;
+    transform: rotate(-2deg);
+}
+
+.sticky-note.blue::before {
+    background: rgba(33, 150, 243, 0.3);
+}
+
+.sticky-note.blue h3 {
+    color: #1565c0;
+}
+
+.sticky-note.green {
+    background: #e8f5e9;
+}
+
+.sticky-note.green::before {
+    background: rgba(76, 175, 80, 0.3);
+}
+
+.sticky-note.green h3 {
+    color: #2e7d32;
+}
+
+.sticky-note.purple {
+    background: #f3e5f5;
+    transform: rotate(2deg);
+}
+
+.sticky-note.purple::before {
+    background: rgba(156, 39, 176, 0.3);
+}
+
+.sticky-note.purple h3 {
+    color: #7b1fa2;
+}
+
+.sticky-note.orange {
+    background: #fff3e0;
+    transform: rotate(-1.5deg);
+}
+
+.sticky-note.orange::before {
+    background: rgba(255, 152, 0, 0.3);
+}
+
+.sticky-note.orange h3 {
+    color: #e65100;
+}
+
+.sticky-note.yellow {
+    transform: rotate(2deg);
+}
+
+.sticky-note.clickable-sticky {
+    transition: all 0.3s ease;
+}
+
+.sticky-note.clickable-sticky:hover {
+    transform: rotate(0deg) scale(1.05);
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.2);
+    z-index: 10;
+}
+
+/* ========================================
+   DOODLE NOTES
+======================================== */
+
+.doodle-notes {
+    margin: 30px 0;
+    padding: 15px;
+    border-left: 4px dashed #f48fb1;
+}
+
+.doodle-notes p {
+    color: #925285;
+    margin: 10px 0;
+    font-size: 0.95em;
+}
+
+.doodle-notes em {
+    color: #c2185b;
+}
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+.view-project-btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 15px 30px;
+    background: linear-gradient(135deg, #f48fb1, #f06292);
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(244, 143, 177, 0.4);
+    transition: all 0.3s ease;
+}
+
+.view-project-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(244, 143, 177, 0.6);
+}
+
+/* ========================================
+   PROJECT SHOWCASE
+======================================== */
+
+.project-showcase {
+    margin-top: 20px;
+    max-width: 100%;
+}
+
+.taped-image {
+    position: relative;
+    background: white;
+    padding: 18px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    margin-bottom: 20px;
+    overflow: hidden;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    height: auto;
+}
+
+/* Removed project-specific taped-image styles */
+
+.tape {
+    position: absolute;
+    background: rgba(255, 193, 7, 0.4);
+    height: 30px;
+    width: 100px;
+    z-index: 10;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.tape-top {
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+}
+
+.tape-bottom {
+    bottom: -10px;
+    right: 30px;
+    transform: rotate(3deg);
+}
+
+.tape-top-left {
+    top: -10px;
+    left: 20px;
+    transform: rotate(-5deg);
+}
+
+.tape-top-right {
+    top: -10px;
+    right: 20px;
+    transform: rotate(5deg);
+}
+
+.tape-diagonal {
+    top: 10px;
+    right: 10px;
+    transform: rotate(45deg);
+}
+
+.project-image {
+    border: none;
+    display: block;
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+    border-radius: 5px;
+    background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+    min-height: 300px;
+    object-fit: cover;
+}
+
+.video-wrapper {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 5px;
+    background: #000;
+    position: relative;
+}
+
+.project-video {
+    border: none;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.videos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.reels-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+    margin-bottom: 40px;
+}
+
+.reel-item {
+    width: 100%;
+}
+
+.reel-item .video-wrapper {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    overflow: hidden;
+    border-radius: 5px;
+    background: #000;
+    position: relative;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Flyers Grid */
+.flyers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.flyer-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 5px;
+}
+
+/* Carousel Styles - Instagram Style */
+.carousels-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+    margin-top: 20px;
+    margin-bottom: 40px;
+}
+
+.carousel-container {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.carousel-wrapper {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.carousel-track {
+    display: flex;
+    overflow: hidden;
+    position: relative;
+    border-radius: 5px;
+}
+
+.carousel-slide {
+    min-width: 100%;
+    width: 100%;
+    display: none;
+    transition: opacity 0.3s ease;
+}
+
+.carousel-slide.active {
+    display: block;
+}
+
+.carousel-slide .taped-image {
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.carousel-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 5px;
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 24px;
+    color: #925285;
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+}
+
+.carousel-btn:hover {
+    background: white;
+    transform: translateY(-50%) scale(1.1);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.carousel-prev {
+    left: 10px;
+}
+
+.carousel-next {
+    right: 10px;
+}
+
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(244, 143, 177, 0.4);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dot.active,
+.dot:hover {
+    background: #f48fb1;
+    transform: scale(1.2);
+}
+
+.caption-box {
+    background: rgba(252, 228, 236, 0.5);
+    padding: 15px;
+    border-left: 4px solid #f48fb1;
+    margin-top: 15px;
+}
+
+.caption-box p {
+    margin: 8px 0;
+    color: #5d4037;
+}
+
+.caption-box strong {
+    color: #925285;
+    font-size: 1.1em;
+}
+
+.tech-used {
+    font-size: 0.85em;
+    color: #c2185b;
+    font-style: italic;
+    margin-top: 10px;
+}
+
+/* ========================================
+   ARTICLE PREVIEWS
+======================================== */
+
+.article-preview {
+    margin-bottom: 40px;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.article-preview:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.article-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.article-image-container {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+}
+
+.article-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.article-content {
+    padding: 25px;
+}
+
+.article-title {
+    color: #925285;
+    font-size: 1.5em;
+    margin-bottom: 15px;
+    line-height: 1.3;
+}
+
+.article-snippet {
+    color: #5d4037;
+    font-size: 1em;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.article-read-more {
+    color: #c2185b;
+    font-weight: bold;
+    font-size: 0.95em;
+    display: inline-block;
+    transition: color 0.3s ease;
+}
+
+.article-preview:hover .article-read-more {
+    color: #f48fb1;
+}
+
+/* ========================================
+   ABOUT PAGE ELEMENTS
+======================================== */
+
+/* About Me Layout */
+.about-me-layout {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    margin-top: 20px;
+}
+
+.about-me-left {
+    flex: 1;
+    min-width: 0;
+}
+
+.about-me-right {
+    flex-shrink: 0;
+}
+
+.polaroid {
+    background: white;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    display: inline-block;
+    transform: rotate(-3deg);
+    margin: 0;
+}
+
+.photo-placeholder {
+    width: 300px;
+    height: 300px;
+    background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.profile-photo {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.photo-caption {
+    text-align: center;
+    font-size: 0.9em;
+    color: #5d4037;
+    font-style: italic;
+}
+
+.note-to-self {
+    background: #fffef8;
+    padding: 25px;
+    border: 2px solid #f48fb1;
+    border-radius: 10px;
+    margin: 20px 0 0 0;
+}
+
+.note-to-self h3 {
+    display: none;
+}
+
+.note-to-self p {
+    color: #5d4037;
+    line-height: 1.8;
+}
+
+.doodle-title {
+    color: #c2185b;
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    border-bottom: 2px dashed #f48fb1;
+    padding-bottom: 10px;
+}
+
+.subsection-title {
+    color: #925285;
+    font-size: 1.8em;
+    margin-top: 30px;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #f48fb1;
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+.doodles {
+    margin: 20px 0;
+}
+
+.doodle-item {
+    background: rgba(252, 228, 236, 0.4);
+    padding: 12px 20px;
+    margin: 10px 0;
+    border-radius: 20px;
+    color: #925285;
+    font-size: 1.05em;
+    border-left: 4px solid #f48fb1;
+}
+
+.socials {
+    margin-top: 40px;
+}
+
+.socials h3 {
+    color: #c2185b;
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    border-bottom: 2px dashed #f48fb1;
+    padding-bottom: 10px;
+}
+
+.social-links {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.social-link {
+    display: block;
+    background: rgba(252, 228, 236, 0.4);
+    padding: 15px 20px;
+    border-radius: 15px;
+    color: #5d4037;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border-left: 4px solid #f48fb1;
+}
+
+.social-link:hover {
+    background: rgba(244, 143, 177, 0.2);
+    transform: translateX(5px);
+    color: #c2185b;
+}
+
+.home-bookmark {
+    background: linear-gradient(to right, #ad1457, #c2185b) !important;
+}
+
+.bookmark[data-page="home"] {
+    background: linear-gradient(to right, #ad1457, #c2185b) !important;
+}
+
+/* Folder Grid for Home Page */
+.folder-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    margin-top: 40px;
+    width: 100%;
+}
+
+.folder-item {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.folder-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background: linear-gradient(90deg, transparent, rgba(0,0,0,0.1), transparent);
+}
+
+.folder-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+}
+
+.folder-pink {
+    background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+    border-top: 4px solid #f48fb1;
+}
+
+.folder-blue {
+    background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+    border-top: 4px solid #42a5f5;
+}
+
+.folder-green {
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    border-top: 4px solid #66bb6a;
+}
+
+.folder-orange {
+    background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+    border-top: 4px solid #ffa726;
+}
+
+.folder-icon {
+    font-size: 3.5em;
+    margin-bottom: 15px;
+}
+
+.folder-item h3 {
+    color: #925285;
+    font-size: 1.5em;
+    margin-bottom: 10px;
+}
+
+.folder-item p {
+    color: #5d4037;
+    font-size: 0.95em;
+    line-height: 1.5;
+}
+
+.bookmark[data-page="about"] {
+    background: linear-gradient(to right, #e91e63, #f06292) !important;
+}
+
+.bookmark[data-page="social-media"] {
+    background: linear-gradient(to right, #f48fb1, #f8bbd0) !important;
+}
+
+.bookmark[data-page="web-designs"] {
+    background: linear-gradient(to right, #f48fb1, #f8bbd0) !important;
+}
+
+.bookmark[data-page="writing"] {
+    background: linear-gradient(to right, #f48fb1, #f8bbd0) !important;
+}
+
+.bookmark[data-page="videos"] {
+    background: linear-gradient(to right, #f48fb1, #f8bbd0) !important;
+}
+
+/* Archived sections - hidden but can be revived */
+.bookmark.archived {
+    display: none;
+}
+
+/* ========================================
+   MASCOT - Removed per user request
+======================================== */
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes pageOpen {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes spreadOpen {
+    from {
+        opacity: 0;
+        transform: rotateY(-20deg);
+    }
+    to {
+        opacity: 1;
+        transform: rotateY(0);
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1024px) {
+    .page-spread.active {
+        flex-direction: column;
+    }
+    
+    .page {
+        min-width: 100%;
+    }
+    
+    .journal-pages {
+        margin-left: 0;
+        padding: 10px;
+    }
+    
+    .journal-cover {
+        padding: 20px;
+    }
+    
+    .notebook-label {
+        padding: 50px 60px;
+        max-width: 90%;
+    }
+    
+    .about-me-layout {
+        flex-direction: column;
+    }
+    
+    .about-me-right {
+        align-self: center;
+        margin-top: 20px;
+    }
+    
+    .profile-photo,
+    .photo-placeholder {
+        width: 250px;
+        height: 250px;
+    }
+    
+    .bookmark-tabs {
+        flex-direction: row;
+        top: auto;
+        bottom: 0;
+        right: 0;
+        left: 0;
+        width: 100%;
+        justify-content: center;
+        gap: 5px;
+        padding: 10px;
+        height: auto;
+    }
+    
+    .bookmark {
+        width: 70px;
+        min-height: 40px;
+        flex: 0 0 auto;
+        border-radius: 8px 8px 0 0;
+        background: linear-gradient(to bottom, #f48fb1, #f8bbd0);
+        margin-bottom: 0;
+    }
+    
+    .bookmark:hover,
+    .bookmark.active {
+        width: 70px;
+        height: 50px;
+    }
+    
+    .tab-label {
+        font-size: 0.65em;
+        top: 8px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    
+    .folder-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .videos-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .reels-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+    
+    .flyers-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+    
+    .carousels-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .single-page {
+        max-width: 95vw;
+    }
+    
+    .carousel-wrapper {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .title {
+        font-size: 2.5em;
+    }
+    
+    .notebook-label {
+        padding: 40px;
+    }
+    
+    .page {
+        padding: 30px;
+    }
+    
+    .page-title {
+        font-size: 1.8em;
+    }
+    
+    .project-image {
+        max-width: 100%;
+        height: auto;
+        min-height: auto;
+    }
+    
+    .taped-image {
+        padding: 15px;
+    }
+    
+    .reels-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .flyers-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .videos-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .carousel-image {
+        max-height: 400px;
+    }
+    
+    .flyer-image {
+        width: 100%;
+        height: auto;
+    }
+    
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+    
+    video {
+        max-width: 100%;
+        height: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .carousel-btn {
+        padding: 8px 12px;
+        font-size: 1.2em;
+    }
+    
+    .carousel-prev {
+        left: 5px;
+    }
+    
+    .carousel-next {
+        right: 5px;
+    }
+    
+    .carousel-wrapper {
+        max-width: 100%;
+    }
+    
+    .video-wrapper {
+        width: 100%;
+    }
+    
+    .project-image {
+        width: 100%;
+    }
+    
+    .folder-item {
+        padding: 30px 20px;
+    }
+    
+    .subsection-title {
+        font-size: 1.3em;
+    }
+    
+    .single-page {
+        padding: 30px 20px;
+    }
+    
+    .page-content {
+        padding: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .title {
+        font-size: 2em;
+    }
+    
+    .subtitle {
+        font-size: 1em;
+    }
+    
+    .notebook-label {
+        padding: 30px 20px;
+        margin: 20px;
+    }
+    
+    .open-button {
+        padding: 15px 30px;
+        font-size: 1em;
+    }
+    
+    .page {
+        padding: 20px 15px;
+    }
+    
+    .single-page {
+        padding: 20px 15px;
+        max-width: 98vw;
+    }
+    
+    .page-title {
+        font-size: 1.5em;
+    }
+    
+    .folder-item {
+        padding: 25px 15px;
+    }
+    
+    .folder-icon {
+        font-size: 2em;
+    }
+    
+    .carousel-btn {
+        padding: 6px 10px;
+        font-size: 1em;
+    }
+    
+    .carousel-dots {
+        gap: 6px;
+        margin-top: 10px;
+    }
+    
+    .dot {
+        width: 8px;
+        height: 8px;
+    }
+    
+    .taped-image {
+        padding: 10px;
+    }
+    
+    .about-me-layout {
+        gap: 20px;
+    }
+    
+    .profile-photo,
+    .photo-placeholder {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .bookmark-tabs {
+        padding: 8px 5px;
+        gap: 3px;
+    }
+    
+    .bookmark {
+        width: 60px;
+        min-height: 35px;
+    }
+    
+    .tab-label {
+        font-size: 0.55em;
+    }
+    
+    .project-description {
+        font-size: 0.9em;
+        padding: 15px;
+    }
+    
+    .caption-box {
+        padding: 15px;
+        font-size: 0.9em;
+    }
+}
+
+/* Landscape orientation for mobile devices */
+@media (max-width: 768px) and (orientation: landscape) {
+    .journal-cover {
+        padding: 20px;
+    }
+    
+    .notebook-label {
+        padding: 40px 60px;
+    }
+    
+    .bookmark-tabs {
+        flex-direction: row;
+        height: auto;
+    }
+    
+    .single-page {
+        max-height: calc(100vh - 100px);
+    }
+}
+
+/* Very small screens */
+@media (max-width: 320px) {
+    .title {
+        font-size: 1.5em;
+    }
+    
+    .notebook-label {
+        padding: 20px 15px;
+    }
+    
+    .single-page {
+        padding: 15px 10px;
+    }
+    
+    .folder-item {
+        padding: 20px 10px;
+    }
+    
+    .bookmark {
+        width: 50px;
+        min-height: 30px;
+    }
+    
+    .tab-label {
+        font-size: 0.5em;
+    }
+}
+
+/* Tablet specific adjustments */
+@media (min-width: 481px) and (max-width: 1024px) {
+    .carousels-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .carousel-wrapper {
+        max-width: 500px;
+    }
+    
+    .folder-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+    
+    .reels-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .flyers-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Large screens - ensure content doesn't get too wide */
+@media (min-width: 1400px) {
+    .single-page {
+        max-width: 1300px;
+    }
+    
+    .carousel-wrapper {
+        max-width: 700px;
+    }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+    .carousel-btn {
+        padding: 12px 16px;
+        font-size: 1.5em;
+    }
+    
+    .folder-item {
+        min-height: 150px;
+    }
+    
+    .bookmark {
+        min-height: 50px;
+    }
+    
+    /* Increase tap target sizes */
+    .dot {
+        width: 12px;
+        height: 12px;
+        padding: 4px;
+    }
+}
+
+
